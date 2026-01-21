@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="tourisme.css">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        <div class="nav-center">
+            <div clas>
+                <div><img src="image/Ti data écologie de La Réunion.png" alt="logo" class="logo"></div>
+                <h1>Ti Data 974</h1>
+                    <button class="nav-btn">home</button>
+                    <button class="nav-btn">categories</button>
+                    <button class="nav-btn alt">about us</button>
+                    <button class="nav-btn alt">feedback</button>
+
+
+                </div>
+            </div>
+
+            <pre id="resultat"></pre>
+            <script>
+                const fetch = require('node-fetch'); // Assure-toi d'avoir installé node-fetch avec `npm install node-fetch`
+
+async function recupererFestivals() {
+    const apiUrl = "https://www.data.gouv.fr/api/explore/v2.1/catalog/datasets/liste-des-festivals-a-la-reunion/records?limit=20";
+
+    try {
+        const response = await fetch(apiUrl);
+        if (!response.ok) {
+            throw new Error(`Erreur HTTP : ${response.status}`);
+        }
+        const data = await response.json();
+        console.log("Données récupérées :", JSON.stringify(data, null, 2));
+    } catch (error) {
+        console.error("Erreur lors de la récupération des données :", error);
+    }
+}
+
+// Appel de la fonction asynchrone
+recupererFestivals();
+            </script>
+
+    </header>
+
+
+    <main>
+
+    </main>
+
+    <footer>
+
+    </footer>
+    
+</body>
+</html>
+
