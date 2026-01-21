@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="./css/categories.css">
+</head>
+<body>
+    <header>
+        <div class="nav-center">
+            <div><img src="./Ti data écologie de La Réunion.png" alt="logo" class="logo"></div>
+            <button class="nav-btn">home</button>
+            <button class="nav-btn">categories</button>
+            <button class="nav-btn alt">about us</button>
+            <button class="nav-btn alt">feedback</button>
+          </div>
+ 
+    </header>
+ 
+    <main>
+<main>
+  <h3 class="title">Catégories</h3>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Catégorie 1</h3>
+      <p>Description de la catégorie 1</p>
+    </div>
+
+    <div class="card" id="trafic-routier">
+      <h3>Catégorie 2</h3>
+      <p>Description de la catégorie 2</p>
+    </div>
+
+    <div class="card">
+      <h3>Catégorie 3</h3>
+      <p>Description de la catégorie 3</p>
+    </div>
+
+    <div class="card">
+      <h3>Catégorie 4</h3>
+      <p>Description de la catégorie 4</p>
+    </div>
+
+    <div class="card">
+      <h3>Catégorie 5</h3>
+      <p>Description de la catégorie 5</p>
+    </div>
+
+    <div class="card">
+      <h3>Catégorie 6</h3>
+      <p>Description de la catégorie 6</p>
+    </div>
+  </div>
+</main>
+
+<div id="traffic"></div>
+
+<script>
+  // const key = "iHoiCSmDP8VLJzAcuPGJ2Lcb5ZPijVoI";
+
+  // async function getData() {
+  //   try {
+  //     const res = await fetch(`https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json?point=-20.8821,55.4500&unit=KMPH&key=${key}`);
+  //     const data = await res.json();
+  //     const segment = data.flowSegmentData;
+
+  //     document.getElementById("traffic").innerHTML = `
+  //       <p><strong>Vitesse actuelle :</strong> ${segment.currentSpeed} km/h</p>
+  //       <p><strong>Vitesse libre :</strong> ${segment.freeFlowSpeed} km/h</p>
+  //       <p><strong>Temps actuel :</strong> ${Math.round(segment.currentTravelTime / 60)} min</p>
+  //       <p><strong>Temps sans trafic :</strong> ${Math.round(segment.freeFlowTravelTime / 60)} min</p>
+  //       <p><strong>Route fermée :</strong> ${segment.roadClosure ? "Oui" : "Non"}</p>
+  //     `;
+  //   } catch (error) {
+  //     console.error(error);
+  //   }
+  // }
+
+  // getData();
+
+  document.getElementById("trafic-routier").addEventListener("click",()=>{
+    window.location.href =  "trafic_routier.html"
+  })
+</script>

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Trafic à La Réunion</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+      max-width: 400px;
+    }
+    li {
+      padding: 10px;
+      margin-bottom: 6px;
+      background: #e0f2f1;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+    li:hover {
+      background: #b2dfdb;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      border-radius: 8px;
+      background: #f5f5f5;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Trafic routier à La Réunion</h1>
+<p>Clique sur une ville :</p>
+
+<ul id="cityList"></ul>
+
+<div id="result">Sélectionne une ville</div>
+
+<!-- <script>
+const villes = [
+  { name: "Saint-Denis", lat: -20.8821, lng: 55.4500 },
+  { name: "Saint-Paul", lat: -21.0097, lng: 55.2708 },
+  { name: "Saint-Pierre", lat: -21.3393, lng: 55.4781 },
+  { name: "Le Tampon", lat: -21.2831, lng: 55.5172 },
+  { name: "Saint-André", lat: -20.9633, lng: 55.6516 },
+  { name: "Saint-Benoît", lat: -21.0390, lng: 55.7184 },
+  { name: "Saint-Louis", lat: -21.2856, lng: 55.4119 },
+  { name: "Saint-Joseph", lat: -21.3779, lng: 55.6166 },
+  { name: "Le Port", lat: -20.9377, lng: 55.2962 },
+  { name: "La Possession", lat: -20.9246, lng: 55.3345 },
+  { name: "Bras-Panon", lat: -20.9956, lng: 55.6789 },
+  { name: "Sainte-Marie", lat: -20.8997, lng: 55.5492 },
+  { name: "Sainte-Suzanne", lat: -20.9066, lng: 55.6088 },
+  { name: "L’Étang-Salé", lat: -21.2611, lng: 55.3734 },
+  { name: "Les Avirons", lat: -21.2414, lng: 55.3369 },
+  { name: "Trois-Bassins", lat: -21.1053, lng: 55.2995 },
+  { name: "Salazie", lat: -21.0526, lng: 55.5186 },
+  { name: "Cilaos", lat: -21.1333, lng: 55.4736 },
+  { name: "La Plaine-des-Palmistes", lat: -21.1286, lng: 55.6204 },
+  { name: "Entre-Deux", lat: -21.2330, lng: 55.4669 },
+  { name: "Petite-Île", lat: -21.3486, lng: 55.5642 },
+  { name: "Saint-Leu", lat: -21.1706, lng: 55.2886 },
+  { name: "Sainte-Rose", lat: -21.1269, lng: 55.7962 }
+];
+
+const list = document.getElementById("cityList");
+const result = document.getElementById("result");
+
+villes.forEach(ville => {
+  const li = document.createElement("li");
+  li.textContent = ville.name;
+
+  li.addEventListener("click", async () => {
+    result.textContent = "Chargement...";
+    const res = await fetch(`/traffic?lat=${ville.lat}&lng=${ville.lng}`);
+    const data = await res.json();
+
+    const t = data.flowSegmentData;
+
+    result.innerHTML = `
+      <h3>${ville.name}</h3>
+      <p>🚗 Vitesse actuelle : <strong>${t.currentSpeed} km/h</strong></p>
+      <p>🟢 Vitesse normale : ${t.freeFlowSpeed} km/h</p>
+      <p>📊 Confiance : ${Math.round(t.confidence*100)}%</p>
+    `;
+  });
+
+  list.appendChild(li);
+});
+</script> -->
+
+
+<script>
+
+
+// const villes = [
+//   { name: "Saint-Denis", lat: -20.8821, lng: 55.4500 },
+//   { name: "Saint-Paul", lat: -21.0097, lng: 55.2708 },
+//   { name: "Saint-Pierre", lat: -21.3393, lng: 55.4781 },
+//   { name: "Le Tampon", lat: -21.2831, lng: 55.5172 },
+//   { name: "Saint-André", lat: -20.9633, lng: 55.6516 },
+//   { name: "Saint-Benoît", lat: -21.0390, lng: 55.7184 },
+//   { name: "Saint-Louis", lat: -21.2856, lng: 55.4119 },
+//   { name: "Saint-Joseph", lat: -21.3779, lng: 55.6166 },
+//   { name: "Le Port", lat: -20.9377, lng: 55.2962 },
+//   { name: "La Possession", lat: -20.9246, lng: 55.3345 },
+//   { name: "Bras-Panon", lat: -20.9956, lng: 55.6789 },
+//   { name: "Sainte-Marie", lat: -20.8997, lng: 55.5492 },
+//   { name: "Sainte-Suzanne", lat: -20.9066, lng: 55.6088 },
+//   { name: "L’Étang-Salé", lat: -21.2611, lng: 55.3734 },
+//   { name: "Les Avirons", lat: -21.2414, lng: 55.3369 },
+//   { name: "Trois-Bassins", lat: -21.1053, lng: 55.2995 },
+//   { name: "Salazie", lat: -21.0526, lng: 55.5186 },
+//   { name: "Cilaos", lat: -21.1333, lng: 55.4736 },
+//   { name: "La Plaine-des-Palmistes", lat: -21.1286, lng: 55.6204 },
+//   { name: "Entre-Deux", lat: -21.2330, lng: 55.4669 },
+//   { name: "Petite-Île", lat: -21.3486, lng: 55.5642 },
+//   { name: "Saint-Leu", lat: -21.1706, lng: 55.2886 },
+//   { name: "Sainte-Rose", lat: -21.1269, lng: 55.7962 }
+// ];
+
+
+
+
+const villes = [
+    {
+  name: "Saint-Denis",
+  axe: "RN1 – Entrée Est",
+  lat: -20.8770,
+  lng: 55.4560
+},
+{
+  name: "Sainte-Marie",
+  axe: "RN2 – Aéroport",
+  lat: -20.9006,
+  lng: 55.5532
+},
+{
+  name: "Sainte-Suzanne",
+  axe: "RN2 – Centre",
+  lat: -20.9065,
+  lng: 55.6075
+},
+{
+  name: "Saint-André",
+  axe: "RN2 – Centre-ville",
+  lat: -20.9620,
+  lng: 55.6500
+},
+{
+  name: "Bras-Panon",
+  axe: "RN2 – Axe principal",
+  lat: -20.9955,
+  lng: 55.6785
+},
+{
+  name: "Saint-Benoît",
+  axe: "RN2 – Littoral",
+  lat: -21.0380,
+  lng: 55.7195
+},
+
+
+
+
+{
+  name: "La Possession",
+  axe: "RN1 – Entrée Ouest",
+  lat: -20.9240,
+  lng: 55.3330
+},
+{
+  name: "Le Port",
+  axe: "RN1 – Zone portuaire",
+  lat: -20.9370,
+  lng: 55.2950
+},
+{
+  name: "Saint-Paul",
+  axe: "Route des Tamarins",
+  lat: -21.0095,
+  lng: 55.2700
+},
+{
+  name: "Trois-Bassins",
+  axe: "RD6 – Route des Hauts",
+  lat: -21.1050,
+  lng: 55.2990
+},
+{
+  name: "Saint-Leu",
+  axe: "RN1 – Centre",
+  lat: -21.1700,
+  lng: 55.2880
+},
+
+
+
+
+
+{
+  name: "L’Étang-Salé",
+  axe: "RN1 – Littoral",
+  lat: -21.2605,
+  lng: 55.3730
+},
+{
+  name: "Les Avirons",
+  axe: "RN1 – Axe principal",
+  lat: -21.2410,
+  lng: 55.3370
+},
+{
+  name: "Saint-Louis",
+  axe: "RN1 – Centre",
+  lat: -21.2850,
+  lng: 55.4120
+},
+{
+  name: "Le Tampon",
+  axe: "RN3 – Axe principal",
+  lat: -21.2830,
+  lng: 55.5170
+},
+{
+  name: "Saint-Pierre",
+  axe: "RN2 – Front de mer",
+  lat: -21.3390,
+  lng: 55.4780
+},
+{
+  name: "Petite-Île",
+  axe: "RN2 – Axe Sud",
+  lat: -21.3475,
+  lng: 55.5635
+},
+{
+  name: "Saint-Joseph",
+  axe: "RN2 – Centre",
+  lat: -21.3775,
+  lng: 55.6170
+},
+
+
+
+
+
+{
+  name: "Sainte-Rose",
+  axe: "RN2 – Littoral",
+  lat: -21.1270,
+  lng: 55.7960
+},
+{
+  name: "Salazie",
+  axe: "RD48 – Accès cirque",
+  lat: -21.0525,
+  lng: 55.5180
+},
+{
+  name: "Cilaos",
+  axe: "RN5 – Route de Cilaos",
+  lat: -21.1330,
+  lng: 55.4740
+},
+{
+  name: "La Plaine-des-Palmistes",
+  axe: "RN3 – Route forestière",
+  lat: -21.1285,
+  lng: 55.6200
+},
+{
+  name: "Entre-Deux",
+  axe: "RD26 – Accès village",
+  lat: -21.2325,
+  lng: 55.4665
+}
+
+
+]
+
+
+    
+  const apiKey = "iHoiCSmDP8VLJzAcuPGJ2Lcb5ZPijVoI";
+
+  function getData(data) {
+      const segment = data.flowSegmentData;
+
+      document.getElementById("result").innerHTML = `
+        <p><strong>Vitesse actuelle :</strong> ${segment.currentSpeed} km/h</p>
+        <p><strong>Vitesse libre :</strong> ${segment.freeFlowSpeed} km/h</p>
+        <p><strong>Temps actuel :</strong> ${Math.round(segment.currentTravelTime / 60)} min</p>
+        <p><strong>Temps sans trafic :</strong> ${Math.round(segment.freeFlowTravelTime / 60)} min</p>
+        <p><strong>Route fermée :</strong> ${segment.roadClosure ? "Oui" : "Non"}</p>
+      `;
+
+  }
+
+  const ul = document.getElementById("cityList")
+  const result = document.getElementById("result")
+  villes.forEach(ville=>{
+    const li = document.createElement("li")
+    li.innerText = `${ville.name} ( ${ville.axe} )`
+    li.addEventListener("click",async()=>{
+        try{
+        const url = `https://api.tomtom.com/traffic/services/4/flowSegmentData/absolute/10/json?point=${ville.lat},${ville.lng}&unit=KMPH&key=${apiKey}`;
+        const res = await fetch(url)
+        const data = await res.json()
+        console.log(data)
+        getData(data)
+        return
+        }catch(error){
+            console.log(error)
+            result.innerHTML = `<h4 style = "color:red">erreur tomtom</h4>`
+        }
+
+
+    })
+    ul.appendChild(li)
+  })
+</script>
+
+
+
+</body>
+</html>
