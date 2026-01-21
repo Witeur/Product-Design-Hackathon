@@ -67,6 +67,9 @@ header {
 
   .square_title {
     font-size: 30px;
+    height: 100px; 
+    width: 100px;
+
 }
 
 .button_left {
