@@ -1,7 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&display=swap');
 body{
-  background-color: #ffffff;
-font-family: "Averia Gruesa Libre", system-ui;
+  background-color: #F7DB91;
 }
 *{
   font-family: "Averia Gruesa Libre", system-ui;
@@ -62,7 +61,7 @@ main {
 .left p {
   margin-bottom: 14px;
   line-height: 1.6;
-  color: #444;
+  color: #050505;
 }
 .right {
 max-width: 500px;
@@ -70,13 +69,13 @@ max-width: 500px;
   display: flex;
   flex-direction: column;
   gap: 20px;
- border: 2px solid #999;
+ border: 2px solid #050505;
 }
 
 .right input,
 .right textarea {
   border: none;
-  border-bottom: 2px solid #999;
+  border-bottom: 2px solid #050505;
   padding: 8px;
   outline: none;
   background: transparent;
