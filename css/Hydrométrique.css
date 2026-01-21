@@ -1,0 +1,43 @@
+@import url('https://fonts.googleapis.com/css2?family=Averia+Gruesa+Libre&display=swap');
+body{
+  background-color: #F7DB91;
+
+}
+*{
+  font-family: "Averia Gruesa Libre", system-ui;
+}
+header {
+    background: #9fe0db;
+    padding: 1px 0;
+    display: flex;
+    justify-content: center;
+    border-radius: 10rem;
+  }
+   
+  .nav-center {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+   
+  .logo {
+    width: auto;
+    height: 100px;
+    margin-right: 70rem;
+  }
+   
+  .nav-btn {
+    padding: 10px 40px;
+    border-radius: 40px;
+    border: none;
+    background: #d6f3ef;
+    cursor: pointer;
+    margin-left: 1rem;
+  }
+   
+  .nav-btn.alt {
+    background: #e7c9ff;
+  }
+h1{
+  text-align: center;
+}
