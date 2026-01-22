@@ -52,6 +52,7 @@ main {
 .left {
   flex: 1;
   max-width: 500px;
+
 }
 
 .left h1 {
@@ -69,13 +70,14 @@ max-width: 500px;
   display: flex;
   flex-direction: column;
   gap: 20px;
- border: 2px solid #050505;
+ border: 1px solid #050505;
+ background-color: white;
 }
 
 .right input,
 .right textarea {
   border: none;
-  border-bottom: 2px solid #050505;
+  border-bottom: 1px solid #050505;
   padding: 8px;
   outline: none;
   background: transparent;
@@ -93,4 +95,6 @@ max-width: 500px;
   border: none;
   background: #bfe3ea;
   cursor: pointer;
+border-radius: 10px;
+justify-content: center;
 }
