@@ -4,12 +4,12 @@ body {
   margin: 0;
   padding: 0;
 }
- 
+
 * {
   font-family: "Averia Gruesa Libre", system-ui;
   box-sizing: border-box;
 }
- 
+
 header {
   background: #9fe0db;
   padding: 1rem 0;
@@ -18,7 +18,7 @@ header {
   border-radius: 0 0 2rem 2rem;
   width: 100%;
 }
- 
+
 .nav-center {
   display: flex;
   align-items: center;
@@ -28,17 +28,13 @@ header {
   width: 100%;
   padding: 0 1rem;
 }
- 
+
 .logo {
   width: auto;
   height: 80px;
   margin: 0 1rem 0 0;
 }
-.nom-logo{
-  margin-left: 1%;
-  margin-right: 1%;
-}
- 
+
 .nav-btn {
   padding: 0.7rem 1.5rem;
   border-radius: 2rem;
@@ -48,15 +44,15 @@ header {
   font-size: 1rem;
   transition: all 0.3s ease;
 }
- 
+
 .nav-btn.alt {
   background: #e7c9ff;
 }
- 
+
 .nav-btn:hover {
   transform: scale(1.05);
 }
- 
+
 main {
   display: flex;
   justify-content: center;
@@ -67,29 +63,43 @@ main {
   width: 90%;
   max-width: 1200px;
 }
- 
- 
+
+
 @media (max-width: 768px) {
   .nav-center {
     flex-direction: column;
     gap: 0.5rem;
   }
- 
+
   .logo {
     height: 60px;
     margin-bottom: 0.5rem;
   }
- 
+
   .nav-btn {
     width: 100%;
     margin: 0.2rem 0;
     padding: 0.8rem;
   }
 }
- 
+
 @media (max-width: 480px) {
   .nav-btn {
     font-size: 0.9rem;
     padding: 0.6rem;
   }
+}
+
+
+.box {
+    height: auto;
+    width: auto;
+    border: 2px solid #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    margin: 0 auto;
+    max-width: 800px; 
+    background-color: white;
 }
